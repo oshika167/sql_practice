@@ -1,1 +1,3 @@
-# Export: Patient, Encounter, LabOrder, LabItem, LabResult
+from app.models.patient import Patient
+
+__all__ = ["Patient"]

@@ -1,1 +1,9 @@
-# pytest fixtures: db session, test client
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+@pytest.fixture
+def client() -> TestClient:
+    return TestClient(app)
