@@ -1,7 +1,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import Date, DateTime, Index, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -22,3 +22,5 @@ class Patient(Base):
         server_default=func.now(),
         nullable=False,
     )
+
+    encounters: Mapped[list["Encounter"]] = relationship(back_populates="patient")
